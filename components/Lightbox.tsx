@@ -107,9 +107,9 @@ export default function Lightbox({ series, plate }: LightboxProps) {
           />
           {/* Fetch the neighbours ahead of time, so stepping shows the next
               photograph at once rather than an empty mat. */}
-          {[...new Set([prev, next])].map(
+          {[...new Map([prev, next].map((p) => [p.no, p])).values()].map(
             (p) =>
-              p !== plate &&
+              p.no !== plate.no &&
               p.image && (
                 <PreloadPhoto key={p.no} image={p.image} sizes={lightboxSizes(p)} />
               ),

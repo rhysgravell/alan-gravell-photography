@@ -1,7 +1,8 @@
 // Builds the responsive images. Every original in photos/ is resized to
 // 800, 1600 and 2400 pixels wide (never wider than the original) in AVIF and
-// WebP, plus one 1200px JPEG for link previews, written to public/img/, and listed with its true pixel size in
-// .images.json, which lib/images.ts reads at build time.
+// WebP, plus one 1200px JPEG for link previews, written to public/img/, and
+// listed with its true pixel size in .images.json, which lib/images.ts reads
+// at build time.
 //
 // Runs before `dev` and `build`. Unchanged originals are skipped, and outputs
 // whose original has gone are removed. Run `npm run images` after adding
