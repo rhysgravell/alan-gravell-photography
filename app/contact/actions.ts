@@ -60,7 +60,10 @@ export async function sendEnquiry(
   }
 
   const h = await headers();
-  const ip = h.get("x-forwarded-for")?.split(",")[0].trim() || h.get("x-real-ip") || "unknown";
+  // Anyone can send their own x-forwarded-for, and each proxy adds the address
+  // it saw to the end, so only the last entry can be trusted. (On Vercel the
+  // header holds just the visitor's address.)
+  const ip = h.get("x-forwarded-for")?.split(",").at(-1)?.trim() || h.get("x-real-ip") || "unknown";
   if (!perVisitor(ip) || !perDay("all")) {
     return { ok: false, error: "Too many enquiries have been sent just now. Please try again later.", values };
   }

@@ -181,11 +181,20 @@ describe("sendEnquiry", () => {
       }
     });
 
-    it("identifies the visitor by the first x-forwarded-for address", async () => {
+    it("identifies the visitor by the last x-forwarded-for address", async () => {
       for (let i = 0; i < 5; i++) {
-        fromIp(`198.51.100.7, 10.0.0.${i}`);
+        fromIp(`10.0.0.${i}, 198.51.100.7`);
         await sendEnquiry(null, form());
       }
+      expect(await sendEnquiry(null, form())).toMatchObject(tooMany);
+    });
+
+    it("ignores addresses a visitor adds to x-forwarded-for themselves", async () => {
+      for (let i = 0; i < 5; i++) {
+        fromIp(`203.0.113.${i}, 198.51.100.9`);
+        expect(await sendEnquiry(null, form())).toEqual({ ok: true });
+      }
+      fromIp("203.0.113.99, 198.51.100.9");
       expect(await sendEnquiry(null, form())).toMatchObject(tooMany);
     });
 
